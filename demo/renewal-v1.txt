@@ -1,0 +1,3 @@
+Renewal Policy — Version 1
+North America renewal period is 30 days.
+Europe renewal period is 45 days.

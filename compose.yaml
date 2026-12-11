@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgresql://virallens:local-dev-only@db:5432/virallens
+      AI_MODE: ${AI_MODE:-local}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-4.1-mini}
+      OPENAI_EMBED_MODEL: ${OPENAI_EMBED_MODEL:-text-embedding-3-small}
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: virallens
+      POSTGRES_PASSWORD: local-dev-only
+      POSTGRES_DB: virallens
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U virallens"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+    volumes:
+      - database:/var/lib/postgresql/data
+volumes:
+  database:
