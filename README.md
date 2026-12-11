@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [ViralLens on localhost](http://127.0.0.1:3000), create an account, and upload a document. Local mode uses hashed lexical embeddings and returns an exact matching line as the answer. It is suited to offline review and reproducible testing. Use OpenAI mode for semantic retrieval and generated answers.
+Open [ViralLens on localhost](http://127.0.0.1:3000), create an account, and upload a document. Local mode uses hashed lexical embeddings and returns a line that contains all significant question terms. Use wording from the document for offline review and reproducible testing. Use OpenAI mode for semantic retrieval and generated answers.
 
 With Docker and Compose installed, the following command starts the application and a standalone PostgreSQL 17 instance with pgvector:
 

@@ -1,6 +1,6 @@
 const live = process.env.AI_MODE === "openai";
 export const embeddingModel = live ? process.env.OPENAI_EMBED_MODEL ?? "text-embedding-3-small" : "local-hash-v1";
-const stop = new Set("a an and are be by can could did do does for from had has have how i in is it me of on or please say should tell that the their this to was were what when where which who will with would you".split(" "));
+const stop = new Set("a about an and are be by can could did do does for from had has have how i in is it long me of on or please say should tell that the their this to was were what when where which who will with would you".split(" "));
 
 export function words(text: string) {
   return (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(word => !stop.has(word));
@@ -56,7 +56,7 @@ export async function answer(question: string, evidence: Evidence[]) {
       source, line, score: new Set(words(line).filter(word => query.has(word))).size,
     }))).sort((a, b) => b.score - a.score);
     const best = matches[0];
-    if (!best || best.score < Math.min(query.size || 1, 2)) return abstain;
+    if (!best || query.size === 0 || best.score !== query.size) return abstain;
     return { answer: best.line.trim() + " [1]", sources: [best.source] };
   }
   const result = await request("/chat/completions", {

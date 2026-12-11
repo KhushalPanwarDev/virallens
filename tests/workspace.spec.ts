@@ -51,6 +51,10 @@ test("register, upload a two-page PDF, inspect evidence, replace, delete, and si
   await page.getByRole("button", { name: /renewal\.pdf · p\. 2/ }).click();
   await expect(page.getByRole("dialog")).toContainText(size);
   await page.getByRole("button", { name: "Close source" }).click();
+  for (const prompt of ["hi", "why", "could u tell about current context u have", "What is the North America cancellation period?"]) {
+    await ask(prompt);
+    await expect(page.locator(".turn").last().locator(".reply p")).toHaveText(/couldn’t find enough evidence/);
+  }
 
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Replace renewal.pdf" }).click();
