@@ -51,7 +51,13 @@ test("register, upload a two-page PDF, inspect evidence, replace, delete, and si
   await page.getByRole("button", { name: /renewal\.pdf · p\. 2/ }).click();
   await expect(page.getByRole("dialog")).toContainText(size);
   await page.getByRole("button", { name: "Close source" }).click();
-  for (const prompt of ["hi", "why", "could u tell about current context u have", "What is the North America cancellation period?"]) {
+  for (const prompt of ["hi", "Hello there!"]) {
+    await ask(prompt);
+    const greeting = page.locator(".turn").last();
+    await expect(greeting.locator(".reply p")).toHaveText(/^Hi! Ask me a question/);
+    await expect(greeting.locator(".source-pill")).toHaveCount(0);
+  }
+  for (const prompt of ["why", "could u tell about current context u have", "What is the North America cancellation period?"]) {
     await ask(prompt);
     await expect(page.locator(".turn").last().locator(".reply p")).toHaveText(/couldn’t find enough evidence/);
   }
@@ -103,6 +109,7 @@ test("private evidence, unauthorized changes, invalid uploads, and failed replac
     expect(reply.answer).toContain("90210");
     expect(reply.sources).toMatchObject([{ document: id, version: 1 }]);
     expect(await (await owner.post("/api/chat", { data: { question: "Who won the soccer championship?" } })).json()).toMatchObject({ sources: [] });
+    expect(await (await stranger.post("/api/chat", { data: { question: "Good morning 👋" } })).json()).toMatchObject({ answer: expect.stringMatching(/^Hi!/), sources: [] });
     expect((await owner.post("/api/chat", { ...ask, headers: { Origin: "https://elsewhere.example" } })).status()).toBe(403);
   } finally {
     await owner.dispose();

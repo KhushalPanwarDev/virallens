@@ -11,4 +11,4 @@ Aim for about three minutes. Open [ViralLens locally](http://127.0.0.1:3000) and
 | 1:55–2:20 | Return to the first account, delete the renewal policy, and repeat the question. | “Deleting the document also deletes its indexed passages. The question now returns insufficient evidence.” |
 | 2:20–3:00 | Show README architecture and verification sections, then your passing test output. | “Next.js serves the workspace and Express handles authentication, indexing, and retrieval. PostgreSQL and pgvector rank evidence within each account. The automated browser tests exercise the main lifecycle and account isolation.” |
 
-For an optional check before replacement, ask “What is the North America cancellation period?” The sample policy covers renewal, so the updated local matcher abstains. Greetings, follow-ups such as “why,” and requests for the current context are outside this document lookup flow.
+For an optional check before replacement, ask “What is the North America cancellation period?” The sample policy covers renewal, so the app abstains. A standalone “Hi” gets a friendly reply without a citation. Ask each document question in full.

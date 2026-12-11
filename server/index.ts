@@ -166,6 +166,10 @@ api.delete("/documents/:id", async (req, res) => {
 api.post("/chat", usageLimit, async (req, res) => {
   const question = typeof req.body?.question === "string" ? req.body.question.trim() : "";
   if (!question || question.length > 1000) throw new HttpError(400, "Enter a question of up to 1,000 characters.");
+  if (/^(?:hi|hello|hey|hiya|howdy|greetings|good (?:morning|afternoon|evening))(?:\s+there)?[!.,?\s👋]*$/iu.test(question)) {
+    res.json({ answer: "Hi! Ask me a question about an uploaded document, or upload a PDF or text file to get started.", sources: [] });
+    return;
+  }
   const owner = res.locals.account.id;
   const { rows: [account] } = await db.query<{ revision: number }>("SELECT revision FROM accounts WHERE id=$1", [owner]);
   const { rows: indexed } = await db.query("SELECT 1 FROM documents d JOIN chunks c ON d.id=c.document WHERE d.owner=$1 AND c.model=$2 LIMIT 1", [owner, embeddingModel]);
